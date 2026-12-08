@@ -2,8 +2,12 @@
    WebMint — main stylesheet
    ========================================================= */
 
+/* ---------- ფონტი სათაურებისთვის: Fraunces (უფასო, Google Fonts) ----------
+   ABC Arizona Flare-ის უფასო ალტერნატივა — რბილი, „ანთებული“ სერიფები.
+   ქართულ ასოებს Fraunces არ შეიცავს — მათ Noto Serif Georgian აჩვენებს. */
+
 :root {
-  /* ფერები — ბრენდი (ორივე თემაში ერთნაირი) */
+  /* საწყისი mint პალიტრა — ორივე თემისთვის */
   --mint: #4fd1a5;
   --mint-deep: #2e9e7a;
   --plum-deep: #1b0322;
@@ -33,8 +37,17 @@
   --ghost: rgba(22, 22, 24, 0.07); /* ძლივს შესამჩნევი კონტური */
   color-scheme: light;
 
+  --mint-text: var(--mint);
+  --on-accent: var(--ink);
+  --accent-rgb: 79, 209, 165;
+  --glow-rgb: 95, 227, 188;
+  --soft-rgb: 255, 168, 207;
+  --on-dark-rgb: 242, 244, 243;
+
   /* ტიპოგრაფია */
   --font: "Space Grotesk", "Noto Sans Georgian", system-ui, sans-serif;
+  --font-display:
+    "Fraunces", "Noto Serif Georgian", Georgia, "Times New Roman", serif;
   --font-mono:
     "JetBrains Mono", "Noto Sans Georgian", ui-monospace, SFMono-Regular, Menlo,
     monospace;
@@ -61,6 +74,171 @@
   --btn-dark: #2a2530;
   --ghost: rgba(255, 255, 255, 0.06);
   color-scheme: dark;
+}
+
+/* ---------- პალიტრა: blue — მუქი ლურჯი (60%) · ცისფერი (30%) · ყვითელი (10%) ---------- */
+:root[data-palette="blue"] {
+  --mint: #ffc21a; /* აქცენტი — ყვითელი (10%) */
+  --mint-deep: #e0a400;
+  --plum-deep: #0a1028;
+
+  --plum: #2b4a9e; /* აქცენტური ტექსტი ღია ფონზე — ლურჯი */
+  --plum-bright: #a9c4e8; /* მეორე აქცენტი — ცისფერი (30%) */
+  --plum-soft: #a9c4e8; /* ცისფერი ტექსტი მუქ ფონზე */
+  --charcoal: #15204a; /* მუქი ბარათები — მუქი ლურჯი (60%) */
+  --charcoal-2: #1e2b5c;
+  --charcoal-3: #283873;
+  --ink: #10162b;
+  --on-dark: #eef3fb;
+  --on-dark-muted: #a3aecb;
+  --accent-rgb: 255, 194, 26;
+  --glow-rgb: 255, 208, 80;
+  --soft-rgb: 169, 196, 232;
+  --on-dark-rgb: 238, 243, 251;
+
+  --paper: #e3ebf6; /* ღია ცისფერი ფონი */
+  --paper-2: #cfdcee;
+  --paper-3: #f2f6fc;
+  --text: #10162b;
+  --ink-muted: #4d5a75;
+  --ghost: rgba(16, 22, 43, 0.07);
+}
+:root[data-palette="blue"][data-theme="dark"] {
+  --paper: #0a1028;
+  --paper-2: #1b2547;
+  --paper-3: #111937;
+  --text: #eef3fb;
+  --ink-muted: #9aa6c4;
+  --btn-dark: #22305e;
+  --ghost: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- პალიტრა: sage — სალბი #A5A79B · კრემი #E8D2B5 · ბორდო #590907 ---------- */
+:root[data-palette="sage"] {
+  --mint: #e8d2b5; /* აქცენტი მუქ ფონზე — თბილი კრემი */
+  --mint-deep: #cfb08a;
+  --plum-deep: #2a0403;
+
+  --plum: #590907; /* აქცენტური ტექსტი სალბზე — ბორდო */
+  --plum-bright: #a5a79b; /* მეორე აქცენტი — სალბი */
+  --plum-soft: #e8d2b5; /* კრემისფერი ტექსტი მუქ ფონზე */
+  --charcoal: #590907; /* მუქი ბლოკები — ბორდო */
+  --charcoal-2: #6a1210;
+  --charcoal-3: #7a1d19;
+  --ink: #1c1210;
+  --on-dark: #f5ebdd;
+  --on-dark-muted: #cdb7a3;
+  --accent-rgb: 232, 210, 181;
+  --glow-rgb: 240, 220, 190;
+  --soft-rgb: 232, 210, 181;
+  --on-dark-rgb: 245, 235, 221;
+
+  --paper: #a5a79b; /* სალბი — მთავარი ფონი */
+  --paper-2: #95978a;
+  --paper-3: #b6b8ad;
+  --text: #1c1210;
+  --ink-muted: #3b3c33;
+  --ghost: rgba(28, 18, 16, 0.08);
+}
+:root[data-palette="sage"][data-theme="dark"] {
+  --paper: #150d0c;
+  --paper-2: #2b1d1b;
+  --paper-3: #1f1514;
+  --text: #f2e6d6;
+  --ink-muted: #b3a699;
+  --btn-dark: #6a1210;
+  --ghost: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- პალიტრა: plan — კალენდარი / შემხსენებლები / თასქები (სატესტო) ----------
+   ქაღალდისფერი (60%) — სუფთა, „ცარიელი დღის“ განცდა, როგორც პლანერის ფურცელი
+   ინდიგო (30%)       — სიმშვიდე და ფოკუსი; ღამის ცის / დროის ფერი
+   მანდარინი (10%)    — „ყურადღება, ვადაა“: შეხსენება, რომელიც შესამჩნევია, მაგრამ წითელივით არ აშინებს */
+:root[data-palette="plan"] {
+  --mint: #ff8a3d; /* აქცენტი — მანდარინი */
+  --mint-deep: #e06a1c;
+  --plum-deep: #0e0f24;
+
+  --plum: #3d47c2; /* აქცენტური ტექსტი ქაღალდზე — ინდიგო */
+  --plum-bright: #8c96ff; /* მეორე აქცენტი — პერივინკლი */
+  --plum-soft: #b9bfff; /* ღია ინდიგო ტექსტი მუქ ფონზე */
+  --charcoal: #1f2247; /* მუქი ბლოკები — ინდიგო */
+  --charcoal-2: #282c5a;
+  --charcoal-3: #33386e;
+  --ink: #17182b;
+  --on-dark: #f3f1ec;
+  --on-dark-muted: #a9abc6;
+  --accent-rgb: 255, 138, 61;
+  --glow-rgb: 255, 160, 90;
+  --soft-rgb: 185, 191, 255;
+  --on-dark-rgb: 243, 241, 236;
+
+  --paper: #f3f1ec; /* ქაღალდისფერი */
+  --paper-2: #e4e1d9;
+  --paper-3: #faf9f6;
+  --text: #17182b;
+  --ink-muted: #565869;
+  --ghost: rgba(23, 24, 43, 0.07);
+}
+:root[data-palette="plan"][data-theme="dark"] {
+  --paper: #0e0f1f;
+  --paper-2: #22243f;
+  --paper-3: #16172c;
+  --text: #eeedf5;
+  --ink-muted: #a2a3ba;
+  --btn-dark: #2a2e60;
+  --ghost: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- პალიტრა: agatha ----------
+   გიშერისფერი შავი (60%) · ღია მარგალიტისფერი (30%) · ბურგუნდი (10%)
+   + აგათა ჰარკნესის მუქი, მკვეთრი იისფერი.
+   ტექსტის წესი: შავ ფონზე — მარგალიტისფერი;
+                 მარგალიტისფერ ფონზე — ბურგუნდი (ძირითადი) და იისფერი (აქცენტი).
+   ამ პალიტრაში ნაგულისხმევი თემა მუქია (index.html). */
+:root[data-palette="agatha"] {
+  --mint: #9b1b30; /* ბურგუნდი — ღილაკები, პილები, წერტილები */
+  --mint-deep: #6e1222;
+  --mint-text: #efeae2; /* შავ ბლოკებზე აქცენტიც მარგალიტისფერია */
+  --on-accent: #efeae2; /* მარგალიტი ბურგუნდზე */
+  --plum-deep: #050406;
+
+  --plum: #7a1428; /* ბურგუნდი — ბლოკები და hover-ები */
+  --plum-bright: #5a189a; /* აგათა ჰარკნესის იისფერი — მუქი, მკვეთრი */
+  --plum-soft: #efeae2; /* ტექსტი მუქ ფონზე — მარგალიტი */
+  --charcoal: #0e0d10; /* გიშერი */
+  --charcoal-2: #1a181d;
+  --charcoal-3: #25222a;
+  --ink: #5e0f1e; /* ტექსტი მარგალიტისფერ ღილაკებზე — ბურგუნდი */
+  --on-dark: #efeae2; /* მარგალიტი */
+  --on-dark-muted: #a8a2ad;
+  --accent-rgb: 155, 27, 48;
+  --glow-rgb: 106, 28, 186; /* იისფერი ნათება */
+  --soft-rgb: 90, 24, 154;
+  --on-dark-rgb: 239, 234, 226;
+
+  --paper: #ece8e1; /* ღია მარგალიტისფერი */
+  --paper-2: #ddd7cd;
+  --paper-3: #f6f3ee;
+  --text: #5e0f1e; /* ძირითადი ტექსტი მარგალიტზე — ბურგუნდი */
+  --ink-muted: #7a4450; /* მკრთალი ბურგუნდი */
+  --accent-text: #5a189a; /* აქცენტური ტექსტი მარგალიტზე — იისფერი */
+  --fill: #dccaef; /* სათაურის შევსება — ღია იისფერი, ბურგუნდის ტექსტით */
+  --ghost: rgba(94, 15, 30, 0.08);
+}
+:root[data-palette="agatha"][data-theme="dark"] {
+  --charcoal: #141217; /* ბლოკები ცოტა აწეულია გიშერის ფონიდან */
+  --charcoal-2: #1e1b22;
+  --charcoal-3: #2a262f;
+  --paper: #08070a; /* გიშერი */
+  --paper-2: #221f26;
+  --paper-3: #131116;
+  --text: #efeae2; /* შავზე — მარგალიტი */
+  --ink-muted: #b3adb7;
+  --fill: var(--plum-bright); /* იისფერი, მარგალიტის ტექსტით */
+  --accent-text: #efeae2;
+  --btn-dark: #2a262f;
+  --ghost: rgba(255, 255, 255, 0.06);
 }
 
 /* თემის გადართვა — წრიული გახსნა ღილაკიდან (View Transitions) */
@@ -107,6 +285,19 @@ h3,
 p {
   margin: 0;
 }
+/* სათაურები — Fraunces */
+h1,
+h2,
+h3,
+.hero__title,
+.section-head__title,
+.pill-title,
+.services__title,
+.acc__title,
+.contact__title,
+.pm-title {
+  font-family: var(--font-display);
+}
 ul,
 ol {
   margin: 0;
@@ -143,7 +334,7 @@ button {
   height: 38px;
   border-radius: 50%;
   background: var(--charcoal);
-  color: var(--mint);
+  color: var(--mint-text);
   transition:
     transform 0.45s var(--ease),
     background 0.3s;
@@ -153,7 +344,7 @@ button {
 }
 .dot-btn--mint {
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .btn {
@@ -188,10 +379,11 @@ button {
 }
 .btn--mint {
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .btn--mint:hover {
   background: var(--on-dark);
+  color: var(--ink);
 }
 
 .btn:active,
@@ -219,7 +411,7 @@ button {
   height: 8px;
   border-radius: 50%;
   background: var(--mint);
-  box-shadow: 0 0 0 4px rgba(79, 209, 165, 0.18);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
 }
 
 .label-pill {
@@ -382,12 +574,12 @@ button {
 }
 .nav__logo img {
   grid-area: 1 / 1;
-  filter: drop-shadow(0 0 6px rgba(95, 227, 188, 0.35))
-    drop-shadow(0 0 14px rgba(95, 227, 188, 0.15));
+  filter: drop-shadow(0 0 6px rgba(var(--glow-rgb), 0.35))
+    drop-shadow(0 0 14px rgba(var(--glow-rgb), 0.15));
 }
 .nav__logo:hover img {
-  filter: drop-shadow(0 0 8px rgba(95, 227, 188, 0.55))
-    drop-shadow(0 0 20px rgba(95, 227, 188, 0.25));
+  filter: drop-shadow(0 0 8px rgba(var(--glow-rgb), 0.55))
+    drop-shadow(0 0 20px rgba(var(--glow-rgb), 0.25));
 }
 .nav__logo::after {
   content: "";
@@ -658,10 +850,10 @@ button {
   opacity: 1;
 }
 .scene .a {
-  stroke: rgba(79, 209, 165, 0.45);
+  stroke: rgba(var(--accent-rgb), 0.45);
 }
 .scene .p {
-  stroke: rgba(204, 138, 219, 0.45);
+  stroke: rgba(var(--soft-rgb), 0.45);
 }
 .scene .w {
   stroke-width: 3;
@@ -692,11 +884,11 @@ button {
   transition-delay: calc(400ms + var(--i, 0) * 70ms);
 }
 .scene .f.a {
-  fill: rgba(79, 209, 165, 0.35);
+  fill: rgba(var(--accent-rgb), 0.35);
   stroke: none;
 }
 .scene .f.p {
-  fill: rgba(204, 138, 219, 0.3);
+  fill: rgba(var(--soft-rgb), 0.3);
   stroke: none;
 }
 .scene .f.w {
@@ -771,7 +963,7 @@ button {
 }
 .rotator__word {
   grid-area: 1 / 1;
-  color: var(--mint);
+  color: var(--mint-text);
   opacity: 0;
   transform: translateY(70%);
   transition:
@@ -807,8 +999,8 @@ button {
   gap: 9px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(79, 209, 165, 0.12);
-  color: var(--mint);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--mint-text);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -821,10 +1013,10 @@ button {
 }
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(79, 209, 165, 0.6);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6);
   }
   100% {
-    box-shadow: 0 0 0 10px rgba(79, 209, 165, 0);
+    box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0);
   }
 }
 
@@ -847,7 +1039,7 @@ button {
 }
 .stat-card strong {
   min-width: 2.4ch;
-  color: var(--mint);
+  color: var(--mint-text);
   font-size: 2rem;
   font-weight: 600;
   line-height: 1;
@@ -905,7 +1097,7 @@ button {
 }
 .marquee li::after {
   content: "✦";
-  color: var(--mint);
+  color: var(--mint-text);
   font-size: 0.7rem;
 }
 @keyframes marquee {
@@ -1054,7 +1246,7 @@ button {
 }
 .pill--mint {
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .pill--dark {
   background: #1a1a1a;
@@ -1111,8 +1303,8 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(79, 209, 165, 0.6),
-    rgba(79, 209, 165, 0.18) 55%,
+    rgba(var(--accent-rgb), 0.6),
+    rgba(var(--accent-rgb), 0.18) 55%,
     transparent
   );
   filter: blur(60px);
@@ -1199,7 +1391,7 @@ button {
   color: var(--plum-soft);
 }
 .code .s {
-  color: var(--mint);
+  color: var(--mint-text);
 }
 .code .c {
   color: var(--on-dark-muted);
@@ -1261,11 +1453,11 @@ button {
   color: var(--plum-soft);
 }
 .t-str {
-  color: var(--mint);
+  color: var(--mint-text);
 }
 .t-ok,
 .t-arrow {
-  color: var(--mint);
+  color: var(--mint-text);
 }
 .t-status {
   color: var(--on-dark-muted);
@@ -1333,6 +1525,7 @@ button {
   --p-muted: #9aa6c7;
   --p-accent: #5b8cff;
   --p-on-accent: #0f1a3a;
+  --p-accent-text: #8fb0ff;
 }
 .project--sunleon,
 .modal[data-project="sunleon"] {
@@ -1340,17 +1533,19 @@ button {
   --p-bg-2: #eadbc0;
   --p-fg: #3a2a17;
   --p-muted: #8a7556;
-  --p-accent: #b8924a;
+  --p-accent: #9c7433;
   --p-on-accent: #fffdf8;
+  --p-accent-text: #8a6526;
 }
-.project--botanica,
-.modal[data-project="botanica"] {
-  --p-bg: #f3f0e6;
-  --p-bg-2: #dfe6d3;
-  --p-fg: #23331f;
-  --p-muted: #6b7a63;
-  --p-accent: #5e7d4f;
-  --p-on-accent: #f8f7f1;
+.project--keraceiling,
+.modal[data-project="keraceiling"] {
+  --p-bg: #e1edf2;
+  --p-bg-2: #bed5e1;
+  --p-fg: #203746;
+  --p-muted: #526c7c;
+  --p-accent: #32627f;
+  --p-on-accent: #f5fafc;
+  --p-accent-text: #2b5873;
 }
 
 /* ფონის დეტალები */
@@ -1371,7 +1566,7 @@ button {
     inset 0 0 0 4px var(--p-bg),
     inset 0 0 0 5px rgba(184, 146, 74, 0.35);
 }
-.project--botanica {
+.project--keraceiling {
   background:
     radial-gradient(90% 70% at 100% 100%, var(--p-bg-2), transparent 70%),
     var(--p-bg);
@@ -1415,9 +1610,9 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.project--botanica .project__name {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
+.project--keraceiling .project__name {
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .project__meta {
   margin-top: 4px;
@@ -1794,6 +1989,56 @@ html.is-locked body {
   transform: translateX(4px);
 }
 
+/* პროექტის ფანჯარა — თავად პროექტის ბრენდის ფერებში (და არა WebMint-ის) */
+.modal[data-project] {
+  color: var(--p-fg);
+}
+.modal[data-project] .modal__panel {
+  background: var(--p-bg);
+  color: var(--p-fg);
+}
+.modal[data-project] .modal__close,
+.modal[data-project] .pm-tags li {
+  background: color-mix(in srgb, var(--p-fg) 9%, transparent);
+  color: var(--p-fg);
+}
+.modal[data-project] .pm-meta,
+.modal[data-project] .pm-block p,
+.modal[data-project] .pm-list li,
+.modal[data-project] .modal__next {
+  color: var(--p-muted);
+}
+.modal[data-project] .pm-block h4 {
+  color: var(--p-accent-text);
+}
+.modal[data-project] .pm-list li::before {
+  background: var(--p-accent);
+}
+.modal[data-project] .pm-gallery {
+  background: var(--p-bg-2);
+}
+.modal[data-project] .pm-visit {
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+}
+.modal[data-project] .pm-visit:hover {
+  background: var(--p-fg);
+  color: var(--p-bg);
+}
+.modal[data-project] .modal__foot {
+  border-top-color: color-mix(in srgb, var(--p-fg) 12%, transparent);
+}
+.modal[data-project] .modal__next strong {
+  color: var(--p-fg);
+}
+.modal[data-project] .modal__next:hover {
+  background: color-mix(in srgb, var(--p-fg) 7%, transparent);
+}
+.modal[data-project] .modal__next .dot-btn {
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+}
+
 /* =========================================================
    SERVICES
    ========================================================= */
@@ -1816,7 +2061,7 @@ html.is-locked body {
   padding: 12px 22px 4px;
   border-radius: var(--tab-r) var(--tab-r) 0 0;
   background: var(--charcoal);
-  color: var(--mint);
+  color: var(--mint-text);
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1861,7 +2106,7 @@ html.is-locked body {
   letter-spacing: -0.03em;
 }
 .services__title span {
-  color: var(--mint);
+  color: var(--mint-text);
 }
 .services__head p {
   max-width: 38ch;
@@ -1902,7 +2147,7 @@ html.is-locked body {
   transform: translateX(4px);
 }
 .acc.is-open .acc__title {
-  color: var(--mint);
+  color: var(--mint-text);
   transform: translateX(8px);
 }
 
@@ -1936,7 +2181,7 @@ html.is-locked body {
 .acc.is-open .acc__icon {
   background: var(--mint);
   border-color: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
   transform: rotate(180deg);
 }
 .acc.is-open .acc__icon::after {
@@ -2031,7 +2276,7 @@ html.is-locked body {
 .step.is-active {
   opacity: 1;
   transform: none;
-  border-color: rgba(79, 209, 165, 0.55);
+  border-color: rgba(var(--accent-rgb), 0.55);
   box-shadow: 0 24px 48px -28px rgba(22, 22, 24, 0.3);
 }
 .step__dot {
@@ -2051,7 +2296,7 @@ html.is-locked body {
 .step.is-active .step__dot {
   background: var(--mint);
   border-color: var(--mint);
-  box-shadow: 0 0 0 6px rgba(79, 209, 165, 0.2);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.2);
 }
 .step__num {
   color: var(--accent-text);
@@ -2107,7 +2352,7 @@ html.is-locked body {
   letter-spacing: -0.04em;
 }
 .contact__title span {
-  color: var(--mint);
+  color: var(--mint-text);
 }
 
 /* ფონის canvas — წერტილები და მცურავი სიტყვები */
@@ -2128,7 +2373,7 @@ html.is-locked body {
 }
 .contact__lead {
   max-width: 40ch;
-  color: rgba(242, 244, 243, 0.75);
+  color: rgba(var(--on-dark-rgb), 0.75);
 }
 
 /* პირდაპირი კონტაქტები */
@@ -2143,7 +2388,7 @@ html.is-locked body {
   gap: 6px;
 }
 .direct__label {
-  color: rgba(242, 244, 243, 0.6);
+  color: rgba(var(--on-dark-rgb), 0.6);
   font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2159,7 +2404,7 @@ html.is-locked body {
 }
 .messenger-btn .dot-btn {
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 /* ფორმა ბარათზე — ნახევრად გამჭვირვალე, რომ სიტყვები უკნიდან "შევიდეს" */
@@ -2189,7 +2434,7 @@ html.is-locked body {
 }
 .field__label {
   padding: 0;
-  color: rgba(242, 244, 243, 0.7);
+  color: rgba(var(--on-dark-rgb), 0.7);
   font-size: 0.8rem;
 }
 .field__label em {
@@ -2213,7 +2458,7 @@ html.is-locked body {
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(242, 244, 243, 0.38);
+  color: rgba(var(--on-dark-rgb), 0.38);
 }
 .field input:focus,
 .field textarea:focus {
@@ -2265,7 +2510,7 @@ html.is-locked body {
 .tag-pick input:checked + span {
   background: var(--mint);
   border-color: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .tag-pick input:checked + span::before {
   transform: rotate(45deg);
@@ -2288,11 +2533,11 @@ html.is-locked body {
 }
 /* სიტყვის "შთანთქმისას" ღილაკი მცირედ ანათებს */
 .brief__submit.is-absorbing {
-  box-shadow: 0 0 0 6px rgba(79, 209, 165, 0.22);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.22);
 }
 .brief__status {
   min-height: 1.4em;
-  color: var(--mint);
+  color: var(--mint-text);
   font-size: 0.85rem;
 }
 .brief__status.is-error {

@@ -1,5 +1,5 @@
 .DS_Store
 .claude/
 
-# ორიგინალი სქრინშოტები — საიტი იყენებს images/*-1.jpg ვერსიებს
-images/Screenshot*.png
+# ორიგინალი სქრინშოტები (PNG) — საიტი იყენებს images/*.jpg-ის შეკუმშულ ვერსიებს
+images/*.png

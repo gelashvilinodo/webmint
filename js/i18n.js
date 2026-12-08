@@ -82,7 +82,7 @@
         'დავიწყოთ თქვენი': 'Start yours',
         'Marteo — პროექტის დეტალები': 'Marteo — project details',
         'SunLeon — პროექტის დეტალები': 'SunLeon — project details',
-        'Botanica — პროექტის დეტალები': 'Botanica — project details',
+        'Kera Ceiling — პროექტის დეტალები': 'Kera Ceiling — project details',
         'ბიზნესის მართვის პლატფორმა · 2026': 'Business management platform · 2026',
         'Marteo-ს მართვის პანელი': 'Marteo dashboard',
         'შეკვეთები, მარაგები და ხარჯები ერთ სივრცეში, მოგების ავტომატური დათვლითა და ანალიტიკით.':
@@ -94,10 +94,19 @@
         'პრემიუმ ჩანთების მაღაზია ელეგანტური, ორნამენტული ვიზუალით.':
             'A premium handbag store with an elegant, ornamental look.',
         'დიზაინი': 'Design',
-        'E-commerce · კონცეფცია': 'E-commerce · Concept',
-        'Botanica-ს ონლაინ მაღაზიის მთავარი გვერდი': 'Botanica online store homepage',
-        'მცენარეული დანამატების ბრენდის ონლაინ მაღაზია, მშვიდი და ბუნებრივი ესთეტიკით.':
-            'An online store for a herbal supplement brand, with a calm, natural aesthetic.',
+        'გასაჭიმი ჭერები · ვებსაიტი': 'Stretch ceilings · Website',
+        'Kera Ceiling-ის ვებსაიტის მთავარი გვერდი': 'Kera Ceiling website homepage',
+        'გასაჭიმი ჭერების ვებსაიტი, სადაც ინტერიერის შთაგონება ფასის მარტივ გათვლას ხვდება.': 'A stretch ceiling website where interior inspiration meets a simple price estimate.',
+        'საიტის ნახვა ↗': 'Visit website ↗',
+        'Kera Ceiling-ის მთავარი გვერდი: სრულყოფილი ჭერი ერთ დღეში': 'Kera Ceiling homepage: a perfect ceiling in one day',
+        'Kera Ceiling გასაჭიმი ჭერების ბრენდია. მისთვის შევქმენით ვებსაიტი, სადაც ინტერიერის დათვალიერებიდან საკუთარი სივრცის ფასის გათვლამდე სულ რამდენიმე ნაბიჯია.': 'Kera Ceiling is a stretch ceiling brand. We built a website that takes visitors from interior inspiration to an estimate for their own space in just a few steps.',
+        'ჭერისა და განათების არჩევა მარტივი უნდა ყოფილიყო: მომხმარებელს ერთ სივრცეში უნდა ენახა ვარიანტები, რეალური შედეგი და სავარაუდო ღირებულება.': 'Choosing ceilings and lighting needed to feel simple: visitors should see the options, real results and an estimated cost in one place.',
+        'დიდი ინტერიერის ფოტოები, თბილი ნეიტრალური ფერები და სუფთა ტიპოგრაფია ბრენდის ხასიათს გადმოსცემს. ფასის კალკულატორი და „ადრე/შემდეგ“ შედარება კი არჩევანს უფრო გასაგებს ხდის.': 'Large interior photos, warm neutral colors and clean typography express the brand’s character. A price calculator and a before-and-after comparison make choosing easier.',
+        'ფასის კალკულატორი ოთახებისა და დამატებების მიხედვით': 'Price calculator by room and extras',
+        'ინტერაქტიული „ადრე/შემდეგ“ შედარება': 'Interactive before-and-after comparison',
+        'ჭერის ტიპები, განათება და ნამუშევრების გალერეა': 'Ceiling types, lighting and a project gallery',
+        'კონსულტაციაზე გადასვლა WhatsApp-ით': 'Consultation via WhatsApp',
+        'შეფასებების სისტემა და მათი მართვა ადმინპანელიდან': 'Customer reviews and review management through an admin panel',
 
         /* ---------- პროექტის ფანჯარა ---------- */
         'ფანჯრის დახურვა': 'Close window',
@@ -141,18 +150,6 @@
         'Instagram-თან კავშირი': 'Instagram integration',
         'სრული მორგება მობილურზე': 'Fully responsive on mobile',
         'ვიზუალური დიზაინი': 'Visual design',
-
-        'კონცეფციის ნახვა ↗': 'View concept ↗',
-        'Botanica-ს მთავარი გვერდი: Wellness, rooted in nature': 'Botanica homepage: Wellness, rooted in nature',
-        'Botanica მცენარეული საკვები დანამატების ბრენდის კონცეფციაა: ონლაინ მაღაზია, რომელიც ბუნებრიობასა და სანდოობას გადმოსცემს.':
-            'Botanica is a concept for a herbal supplement brand: an online store that conveys naturalness and trust.',
-        'Wellness ბრენდისთვის ნდობა ყველაფერია. ამიტომ მიზნად დავისახეთ, საიტს პირველივე წამიდან მშვიდი, სუფთა და „ჯანსაღი“ განცდა შეექმნა.':
-            'For a wellness brand, trust is everything. So our goal was for the site to feel calm, clean and “healthy” from the very first second.',
-        'გამოვიყენეთ ბუნებრივი პალიტრა (კრემისფერი და ფოთლისფერი), ელეგანტური სერიფული ტიპოგრაფია და ფართო, სუნთქვადი სივრცე. მომხმარებელს პროდუქტის არჩევა თავისი მიზნის მიხედვით შეუძლია (Shop by goal) და არა მხოლოდ კატეგორიით.':
-            'We used a natural palette (cream and leaf green), elegant serif typography and wide, airy spacing. Shoppers can choose products by their goal (Shop by goal), not just by category.',
-        'პროდუქტის ძებნა მიზნის მიხედვით': 'Product search by goal',
-        'სურვილების სია და კალათა': 'Wishlist and cart',
-        'მინიმალისტური, სწრაფი ინტერფეისი': 'Minimal, fast interface',
 
         /* ---------- სერვისები ---------- */
         '03 — სერვისები': '03 — Services',

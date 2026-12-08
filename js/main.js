@@ -12,6 +12,14 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // თარგმანი მიმდინარე ენაზე (js/i18n.js)
     const tr = (s) => (window.i18n ? window.i18n.t(s) : s);
+    // CSS ცვლადის მნიშვნელობა (პალიტრის ფერები). ქეში იწმინდება თემის შეცვლისას.
+    const varCache = new Map();
+    const cssVar = (name) => {
+        if (!varCache.has(name)) {
+            varCache.set(name, getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+        }
+        return varCache.get(name);
+    };
 
     /* ---------- NAV: მობილური მენიუ ---------- */
     const nav = $('.nav');
@@ -98,11 +106,12 @@
         const dark = document.documentElement.dataset.theme === 'dark';
         themeBtn.setAttribute('aria-pressed', String(dark));
         themeBtn.setAttribute('aria-label', tr(dark ? 'დღის რეჟიმი' : 'ღამის რეჟიმი'));
-        if (themeMeta) themeMeta.content = dark ? '#0C0C0E' : '#E9ECEA';
+        if (themeMeta) themeMeta.content = cssVar('--paper');
     };
 
     const setTheme = (theme) => {
         document.documentElement.dataset.theme = theme;
+        varCache.clear();
         try { localStorage.setItem('wm-theme', theme); } catch { /* პირადი რეჟიმი */ }
         syncThemeUI();
     };
@@ -541,7 +550,7 @@
                 for (let i = 0; i < near.length; i++) {
                     const a = near[i];
                     const fade = 1 - a.dist / LINK_R;
-                    ctx.strokeStyle = `rgba(79, 209, 165, ${(fade * 0.45).toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(${cssVar('--accent-rgb')}, ${(fade * 0.45).toFixed(3)})`;
                     ctx.beginPath();
                     ctx.moveTo(mouse.x, mouse.y);
                     ctx.lineTo(a.d.x, a.d.y);
@@ -576,7 +585,7 @@
                     const alpha = Math.min(p / 0.15, 1) * (1 - clamp((p - 0.8) / 0.2)) * 0.38;
                     const size = wd.size * (1 - e * 0.65);
                     ctx.font = `600 ${size.toFixed(1)}px "Space Grotesk", "Noto Sans Georgian", sans-serif`;
-                    ctx.fillStyle = `rgba(242, 244, 243, ${alpha.toFixed(3)})`;
+                    ctx.fillStyle = `rgba(${cssVar('--on-dark-rgb')}, ${alpha.toFixed(3)})`;
                     ctx.fillText(tr(wd.text), x, y);
                     if (p >= 1) { absorb(); return false; }
                     return true;

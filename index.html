@@ -8,13 +8,13 @@
       name="description"
       content="WebMint — თანამედროვე ვებსაიტები და ვებ-აპლიკაციები, მორგებული ყველა მოწყობილობაზე."
     />
-    <meta name="theme-color" content="#161618" />
-    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+    <meta name="theme-color" content="#08070A" />
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg?v=mint" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -27,12 +27,25 @@
         try {
           theme = localStorage.getItem("wm-theme");
         } catch (e) {}
+        // საწყისი mint პალიტრა ნაგულისხმევია. სხვა ვარიანტის სანახავად: ?palette=agatha
+        var palette = new URLSearchParams(location.search).get("palette");
+        if (["mint", "agatha", "plan", "sage", "blue", "green"].indexOf(palette) < 0) palette = "mint";
+        root.dataset.palette = palette;
         if (theme !== "light" && theme !== "dark") {
-          theme = matchMedia("(prefers-color-scheme: dark)").matches
+          // agatha მუქზეა აწყობილი (60% გიშერი), ამიტომ შენახული არჩევანის გარეშე მუქით იხსნება
+          theme = palette === "agatha" || matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light";
         }
         root.dataset.theme = theme;
+        if (["agatha", "plan", "sage", "blue"].indexOf(palette) >= 0) {
+          document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll('img[src*="logo.svg"], link[rel="icon"]').forEach(function (el) {
+              var attr = el.tagName === "LINK" ? "href" : "src";
+              el.setAttribute(attr, el.getAttribute(attr).replace(/\.svg(?:\?.*)?$/, "-" + palette + ".svg"));
+            });
+          });
+        }
         root.classList.add("js");
       })();
     </script>
@@ -45,7 +58,7 @@
     <!-- ============ NAV ============ -->
     <nav class="nav" aria-label="მთავარი ნავიგაცია">
       <a href="#top" class="nav__logo" aria-label="WebMint — მთავარი">
-        <img src="images/leaflogo.svg" alt="WebMint" />
+        <img src="images/leaflogo.svg?v=mint" alt="WebMint" />
       </a>
 
       <ul class="nav__links" id="nav-links">
@@ -687,7 +700,7 @@
                   <i></i><i></i><i></i>
                 </div>
                 <img
-                  src="images/marteo-1.jpg"
+                  src="images/marteo.jpg"
                   alt="Marteo-ს მართვის პანელი"
                   loading="lazy"
                 />
@@ -742,7 +755,7 @@
                   <i></i><i></i><i></i>
                 </div>
                 <img
-                  src="images/sunleon-1.jpg"
+                  src="images/sunleon.jpg"
                   alt="SunLeon-ის ონლაინ მაღაზია"
                   loading="lazy"
                 />
@@ -758,20 +771,20 @@
           </article>
 
           <article
-            class="project project--botanica"
+            class="project project--keraceiling"
             data-reveal="scale"
             style="--d: 2"
           >
             <button
               class="project__open"
               type="button"
-              data-project="botanica"
-              aria-label="Botanica — პროექტის დეტალები"
+              data-project="keraceiling"
+              aria-label="Kera Ceiling — პროექტის დეტალები"
             ></button>
             <div class="project__head">
               <div>
-                <h3 class="project__name">Botanica</h3>
-                <p class="project__meta">E-commerce · კონცეფცია</p>
+                <h3 class="project__name">Kera Ceiling</h3>
+                <p class="project__meta">გასაჭიმი ჭერები · ვებსაიტი</p>
               </div>
               <span class="project__arrow" aria-hidden="true"
                 ><svg
@@ -793,16 +806,16 @@
                   <i></i><i></i><i></i>
                 </div>
                 <img
-                  src="images/botanica-1.jpg"
-                  alt="Botanica-ს ონლაინ მაღაზიის მთავარი გვერდი"
+                  src="images/keraceiling.jpg"
+                  alt="Kera Ceiling-ის ვებსაიტის მთავარი გვერდი"
                   loading="lazy"
                 />
               </div>
             </div>
             <div class="project__reveal">
               <p>
-                მცენარეული დანამატების ბრენდის ონლაინ მაღაზია, მშვიდი და
-                ბუნებრივი ესთეტიკით.
+                გასაჭიმი ჭერების ვებსაიტი, სადაც ინტერიერის შთაგონება
+                ფასის მარტივ გათვლას ხვდება.
               </p>
               <ul class="project__tags">
                 <li>დიზაინი</li>
@@ -836,7 +849,7 @@
           <div class="pm-gallery">
             <figure class="pm-shot">
               <img
-                src="images/marteo-1.jpg"
+                src="images/marteo.jpg"
                 alt="Marteo-ს მთავარი პანელი: გაყიდვები, მოგება, ხარჯები"
               />
             </figure>
@@ -915,7 +928,7 @@
           <div class="pm-gallery">
             <figure class="pm-shot">
               <img
-                src="images/sunleon-1.jpg"
+                src="images/sunleon.jpg"
                 alt="SunLeon-ის მთავარი გვერდი ორნამენტული ჩარჩოებით"
               />
             </figure>
@@ -965,69 +978,49 @@
           </div>
         </template>
 
-        <template id="project-botanica" data-name="Botanica">
+        <template id="project-keraceiling" data-name="Kera Ceiling">
           <div class="pm-top">
             <div>
-              <p class="pm-meta">E-commerce · კონცეფცია</p>
-              <h3 class="pm-title" id="pm-title">Botanica</h3>
+              <p class="pm-meta">გასაჭიმი ჭერები · ვებსაიტი</p>
+              <h3 class="pm-title" id="pm-title">Kera Ceiling</h3>
             </div>
-            <a
-              class="btn btn--mint pm-visit"
-              href="https://console-studio.github.io/botanica/index.html"
-              target="_blank"
-              rel="noopener"
-              data-ripple
-              >კონცეფციის ნახვა ↗</a
-            >
+            <a class="btn btn--mint pm-visit" href="https://keraceiling.ge/" target="_blank" rel="noopener noreferrer" data-ripple>საიტის ნახვა ↗</a>
           </div>
           <div class="pm-gallery">
             <figure class="pm-shot">
-              <img
-                src="images/botanica-1.jpg"
-                alt="Botanica-ს მთავარი გვერდი: Wellness, rooted in nature"
-              />
+              <img src="images/keraceiling.jpg" alt="Kera Ceiling-ის მთავარი გვერდი: სრულყოფილი ჭერი ერთ დღეში" />
             </figure>
           </div>
           <section class="pm-block">
             <h4>მოკლედ</h4>
-            <p>
-              Botanica მცენარეული საკვები დანამატების ბრენდის კონცეფციაა: ონლაინ
-              მაღაზია, რომელიც ბუნებრიობასა და სანდოობას გადმოსცემს.
-            </p>
+            <p>Kera Ceiling გასაჭიმი ჭერების ბრენდია. მისთვის შევქმენით ვებსაიტი, სადაც ინტერიერის დათვალიერებიდან საკუთარი სივრცის ფასის გათვლამდე სულ რამდენიმე ნაბიჯია.</p>
           </section>
           <div class="pm-cols">
             <section class="pm-block">
-              <h4>იდეა</h4>
-              <p>
-                Wellness ბრენდისთვის ნდობა ყველაფერია. ამიტომ მიზნად დავისახეთ,
-                საიტს პირველივე წამიდან მშვიდი, სუფთა და „ჯანსაღი“ განცდა
-                შეექმნა.
-              </p>
+              <h4>ამოცანა</h4>
+              <p>ჭერისა და განათების არჩევა მარტივი უნდა ყოფილიყო: მომხმარებელს ერთ სივრცეში უნდა ენახა ვარიანტები, რეალური შედეგი და სავარაუდო ღირებულება.</p>
             </section>
             <section class="pm-block">
               <h4>გადაწყვეტა</h4>
-              <p>
-                გამოვიყენეთ ბუნებრივი პალიტრა (კრემისფერი და ფოთლისფერი),
-                ელეგანტური სერიფული ტიპოგრაფია და ფართო, სუნთქვადი სივრცე.
-                მომხმარებელს პროდუქტის არჩევა თავისი მიზნის მიხედვით შეუძლია
-                (Shop by goal) და არა მხოლოდ კატეგორიით.
-              </p>
+              <p>დიდი ინტერიერის ფოტოები, თბილი ნეიტრალური ფერები და სუფთა ტიპოგრაფია ბრენდის ხასიათს გადმოსცემს. ფასის კალკულატორი და „ადრე/შემდეგ“ შედარება კი არჩევანს უფრო გასაგებს ხდის.</p>
             </section>
           </div>
           <section class="pm-block">
             <h4>ძირითადი ფუნქციები</h4>
             <ul class="pm-list">
-              <li>პროდუქტის ძებნა მიზნის მიხედვით</li>
-              <li>სურვილების სია და კალათა</li>
-              <li>მინიმალისტური, სწრაფი ინტერფეისი</li>
+              <li>ფასის კალკულატორი ოთახებისა და დამატებების მიხედვით</li>
+              <li>ინტერაქტიული „ადრე/შემდეგ“ შედარება</li>
+              <li>ჭერის ტიპები, განათება და ნამუშევრების გალერეა</li>
+              <li>კონსულტაციაზე გადასვლა WhatsApp-ით</li>
+              <li>შეფასებების სისტემა და მათი მართვა ადმინპანელიდან</li>
+              <li>სრული მორგება მობილურზე</li>
             </ul>
           </section>
           <div class="pm-cols">
             <section class="pm-block">
               <h4>რა გავაკეთეთ</h4>
               <ul class="pm-tags">
-                <li>კონცეფცია</li>
-                <li>დიზაინი</li>
+                <li>UI/UX დიზაინი</li>
                 <li>დეველოპმენტი</li>
               </ul>
             </section>
@@ -1461,7 +1454,7 @@
 
       <div class="footer-bar">
         <a href="#top" class="nav__logo" aria-label="WebMint — მთავარი">
-          <img src="images/logo.svg" alt="WebMint" />
+          <img src="images/logo.svg?v=mint" alt="WebMint" />
         </a>
         <p>© <span id="year">2026</span> WebMint</p>
         <a
